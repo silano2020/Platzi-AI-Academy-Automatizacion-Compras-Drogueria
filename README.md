@@ -19,3 +19,30 @@ Para resolver este dolor de negocio de raíz, se diseñó e implementó un flujo
 
 ```text
  [1. Recepción y Configuración] ➔ [2. Filtros y Extracción] ➔ [3. Análisis Financiero] ➔ [4. Registro y Alertas]
+
+🔴 1. Recepción y Configuración
+Webhook Trigger: Escucha y captura de forma indiferente y automatizada la entrada de listados o correos enviados por los laboratorios comerciales.
+
+Configurar Variables: Mapeo de parámetros globales iniciales del sistema.
+
+🟢 2. Filtros y Extracción de Datos Heterogéneos
+Validación de Datos: Filtra documentos corruptos o spam.
+
+Read Binary File: Extrae el contenido de texto plano de archivos PDF o Excel.
+
+Mapeo Elástico por IA: El motor de IA analiza las primeras líneas del archivo para deducir dinámicamente qué proveedor es, su moneda nativa y si incluye o no la tasa de cambio indexada, estandarizando los campos obligatorios antes de la auditoría.
+
+🟡 3. Análisis Financiero Avanzado (Motor de Inteligencia)
+Usando modelos optimizados de lenguaje (GPT-4o mini), el sistema procesa la matemática de descuentos comerciales sucesivos para calcular de forma ponderada el Costo Neto Real en USD.
+
+Cruza dinámicamente los datos de stock y ventas mensuales del almacén para dictaminar el estatus de rotación.
+
+🔵 4. Registro y Alertas de Margen
+Google Sheets Node: Inserta de forma automática los datos homogenizados directamente en el cuadro de control de la Encargada de Compras.
+
+Telegram Trigger / Alertas: Si el algoritmo identifica una "Oportunidad Estratégica de Margen" (ahorro superior al 10% con stock crítico), notifica de inmediato al smartphone de la gerencia para proceder con la inversión.
+
+📥 Código Fuente y Reproducibilidad
+El plano arquitectónico estructural de esta automatización se encuentra disponible en la carpeta /n8n en formato .json. Puede ser importado instantáneamente en cualquier servidor dedicado o entorno local con Docker mediante copiar y pegar en el lienzo de n8n.
+
+Desarrollado con 💙 para el Reto AI Academy de Platzi.
