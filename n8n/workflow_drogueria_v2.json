@@ -1,0 +1,86 @@
+{
+  "name": "Auditoría Inteligente de Compras y Stock - Droguería v2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "entrada-ofertas-laboratorio",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Webhook (Recibir Oferta)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "operation": "extractEmbedded",
+        "options": {}
+      },
+      "id": "node-extractor-texto",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [320, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "node-openai-analyst",
+      "name": "OpenAI Chat Model",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [540, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "YOUR_GOOGLE_SHEET_ID",
+        "range": "A:G",
+        "options": {}
+      },
+      "id": "node-google-sheets",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Webhook (Recibir Oferta)": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "browserConnectionIndex": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Chat Model",
+            "browserConnectionIndex": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "browserConnectionIndex": 0
+          }
+        ]
+      ]
+    }
+  }
+}
